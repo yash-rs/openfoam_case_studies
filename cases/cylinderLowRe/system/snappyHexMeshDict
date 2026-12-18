@@ -1,0 +1,90 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  8                                     |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+castellatedMesh true;
+snap            true;
+addLayers       false;
+
+geometry
+{
+    cylinder2D.stl
+    {
+        type    triSurfaceMesh;
+        name    cylinder;
+    }
+}
+castellatedMeshControls
+{
+    maxLocalCells       1000000;
+    maxGlobalCells      2000000;
+    minRefinementCells  0;
+    nCellsBetweenLevels 2;
+    resolveFeatureAngle 30;
+
+    features ();  // not using explicit feature edges
+
+    refinementSurfaces
+    {
+        cylinder
+        {
+            level (3 3);  // surface refinement level
+        }
+    }
+
+    refinementRegions
+    {
+    }
+
+    locationInMesh (2 2 0);  // must be inside the fluid domain
+    allowFreeStandingZoneFaces true;
+}
+snapControls
+{
+    nSmoothPatch     3;
+    tolerance        4.0;
+    nSolveIter       30;
+    nRelaxIter       5;
+}
+
+addLayersControls
+{
+    // We're not adding boundary layers yet
+}
+
+meshQualityControls
+{
+    maxNonOrtho             65;
+    maxBoundarySkewness     20;
+    maxInternalSkewness     4;
+    maxConcave              80;
+    minVol                  1e-13;
+    minTetQuality           1e-9;
+    minFaceWeight           0.02;
+    minVolRatio             0.01;
+    minTriangleTwist        -1;
+
+    nSmoothScale            4;
+    errorReduction          0.75;
+    minArea                 1e-13;
+    minTwist                0.02;
+    minDeterminant          1e-9;
+}
+
+debug 0;
+
+mergeTolerance 1e-6;

@@ -1,0 +1,28 @@
+# Compiled output, rebuilt with wmake
+platforms/
+**/Make/linux*/
+**/lnInclude/
+*.o
+*.dep
+*.so
+*.a
+
+# OpenFOAM case output (any depth, including nested case_* folders)
+[1-9]*/
+0.[0-9]*/
+processor*/
+postProcessing/
+VTK/
+log.*
+log
+dynamicCode/
+**/constant/polyMesh/
+**/constant/extendedFeatureEdgeMesh/
+*.foam
+*.OpenFOAM
+
+# General
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.swp

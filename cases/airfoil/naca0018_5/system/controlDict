@@ -1,0 +1,94 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     icoFoam;
+
+startFrom       startTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         50;
+
+deltaT          0.001;
+
+writeControl    timeStep;
+
+writeInterval   500;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+
+writePrecision  6;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable true;
+
+functions
+{
+    forceCoeffs
+    {
+        type forceCoeffs;
+        libs ("libforces.so");
+        outputControl timeStep;
+        outputInterval 500;
+
+        patches (airfoil);  // make sure your airfoil boundary is named correctly
+        rho rhoInf;
+        rhoInf 1.225;
+        CofR (0 0 0);        // Center of rotation (adjust if needed)
+        liftDir (0 1 0);     // y-axis is lift
+        dragDir (1 0 0);     // x-axis is drag
+        pitchAxis (0 0 1);   // Moment axis (z for 2D)
+        magUInf 3;          // freestream velocity
+        lRef 0.25;           // chord length
+        Aref 1;              // reference area (for 2D, use unit span = 1)
+    }
+}
+
+functions
+{
+    sampleAirfoil
+    {
+        type surfaces;
+        libs ("libsampling.so");
+        outputControl timeStep;
+        outputInterval 500;
+
+        surfaceFormat raw;
+        fields (p U);
+
+        surfaces
+        (
+            airfoilPressure
+            {
+                type patch;
+                patches (airfoil);
+                interpolate true;
+            }
+        );
+    }
+}
+
+
+// ************************************************************************* //

@@ -1,0 +1,117 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     icoFoam;
+
+startFrom       startTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         50;
+
+deltaT          0.001;
+
+writeControl    timeStep;
+
+writeInterval   500;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+
+writePrecision  6;
+ 
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable true;
+
+
+
+functions
+{
+    forces
+    {
+        // Mandatory entries
+        type            forces;
+        libs            ("libforces.so");
+        patches         ("cylinder");
+        outputControl   timeStep;
+        outputInterval  20;
+
+
+        // Optional entries
+
+        // Field names
+        pName               p;
+        UName               U;
+        rho             rhoInf;
+        rhoInf          1.225;
+        log             true;
+
+        // Centre of rotation for moment calculations
+        CofR            (0 0 0);
+
+    }
+    forceCoeffs
+    {
+        // Mandatory entries
+        type            forceCoeffs;
+        libs            ("libforces.so");
+        patches         ("cylinder");
+        outputControl   timeStep;
+        outputInterval  20;
+
+
+        // Optional entries
+
+        // Field names
+        pName               p;
+        UName               U;
+        rho             rhoInf;
+        rhoInf          1.225;
+        log             true;
+
+        // Centre of rotation for moment calculations
+        CofR            (0 0 0);
+
+        // Lift direction
+        liftDir         (0 1 0);
+
+        // Drag direction
+        dragDir         (1 0 0);
+
+        // Pitch axis
+        pitchAxis       (0 0 1);
+
+        // Freestream velocity magnitude [m/s]
+        magUInf         5;
+
+        // Reference length [m]
+        lRef            1;
+
+        // Reference area [m2]
+        Aref            2;
+
+    }
+
+}
+// ************************************************************************* //

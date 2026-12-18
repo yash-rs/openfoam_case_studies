@@ -1,0 +1,3 @@
+tractionFreeFvPatchVectorField.C
+
+LIB = $(FOAM_USER_LIBBIN)/libtractionFreeBC
